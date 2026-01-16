@@ -1,72 +1,61 @@
 {
     "name" : "zaibuzai",
-    "appid" : "",
-    "description" : "",
+    "appid" : "__UNI__93910F2",
+    "description" : "时空档案：赛博玄学与空间记忆",
     "versionName" : "1.0.0",
     "versionCode" : "100",
     "transformPx" : false,
-    /* 5+App特有相关 */
     "app-plus" : {
+        "hardwareAccelerated": true,
         "usingComponents" : true,
         "nvueStyleCompiler" : "uni-app",
         "compilerVersion" : 3,
+        "statusbar": {
+            "immersed": true,
+            "style": "dark"
+        },
         "splashscreen" : {
             "alwaysShowBeforeRender" : true,
             "waiting" : true,
             "autoclose" : true,
             "delay" : 0
         },
-        /* 模块配置 */
-        "modules" : {},
-        /* 应用发布信息 */
+        "modules" : {
+            "SQLite" : {} 
+        },
+        "privacy" : {
+            "prompt" : "template",
+            "template" : {
+                "title" : "隐私政策提示",
+                "message" : "欢迎使用在不在（zaibuzai）！在您使用前，请务必仔细阅读<a href=''>用户协议</a>与<a href=''>隐私政策</a>以了解我们对您个人信息的处理方式。",
+                "buttonAccept" : "同意并继续",
+                "buttonRefuse" : "不同意并退出"
+            }
+        },
         "distribute" : {
-            /* android打包配置 */
             "android" : {
                 "permissions" : [
-                    "<uses-permission android:name=\"android.permission.CHANGE_NETWORK_STATE\"/>",
-                    "<uses-permission android:name=\"android.permission.MOUNT_UNMOUNT_FILESYSTEMS\"/>",
                     "<uses-permission android:name=\"android.permission.VIBRATE\"/>",
-                    "<uses-permission android:name=\"android.permission.READ_LOGS\"/>",
-                    "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\"/>",
-                    "<uses-feature android:name=\"android.hardware.camera.autofocus\"/>",
-                    "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
                     "<uses-permission android:name=\"android.permission.CAMERA\"/>",
-                    "<uses-permission android:name=\"android.permission.GET_ACCOUNTS\"/>",
-                    "<uses-permission android:name=\"android.permission.READ_PHONE_STATE\"/>",
-                    "<uses-permission android:name=\"android.permission.CHANGE_WIFI_STATE\"/>",
-                    "<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>",
-                    "<uses-permission android:name=\"android.permission.FLASHLIGHT\"/>",
+                    "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\"/>",
+                    "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\"/>",
                     "<uses-feature android:name=\"android.hardware.camera\"/>",
-                    "<uses-permission android:name=\"android.permission.WRITE_SETTINGS\"/>"
-                ]
+                    "<uses-feature android:name=\"android.hardware.camera.autofocus\"/>"
+                ],
+                "permissionExternalStorage" : {
+                    "request" : "always",
+                    "prompt" : "用于存储您拍摄的收纳场景照片及数据库备份"
+                }
             },
-            /* ios打包配置 */
-            "ios" : {},
-            /* SDK配置 */
+            "ios" : {
+                "privacyDescription" : {
+                    "NSCameraUsageDescription" : "我们需要访问您的相机以拍摄物品存放场景的照片",
+                    "NSPhotoLibraryUsageDescription" : "我们需要访问相册以选择已有照片作为场景图",
+                    "NSPhotoLibraryAddUsageDescription" : "用于保存生成的记录图到您的相册"
+                }
+            },
             "sdkConfigs" : {}
         }
-    },
-    /* 快应用特有相关 */
-    "quickapp" : {},
-    /* 小程序特有相关 */
-    "mp-weixin" : {
-        "appid" : "",
-        "setting" : {
-            "urlCheck" : false
-        },
-        "usingComponents" : true
-    },
-    "mp-alipay" : {
-        "usingComponents" : true
-    },
-    "mp-baidu" : {
-        "usingComponents" : true
-    },
-    "mp-toutiao" : {
-        "usingComponents" : true
-    },
-    "uniStatistics" : {
-        "enable" : false
     },
     "vueVersion" : "3"
 }
